@@ -2161,40 +2161,45 @@
         }
         const { jsPDF } = window.jspdf;
         const doc = new jsPDF({ orientation: 'landscape', unit: 'pt', format: 'letter' });
+        const pageWidth = doc.internal.pageSize.getWidth();
+        const pageHeight = doc.internal.pageSize.getHeight();
+        const marginX = 40;
+        const contentWidth = pageWidth - marginX * 2;
         const r = state.results;
 
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(16);
         doc.setTextColor(6, 95, 70);
-        doc.text('LandedMargin — Multi-SKU Landed Cost & Duty Audit', 40, 42);
+        doc.text('LandedMargin — Multi-SKU Landed Cost & Duty Audit', marginX, 42, { maxWidth: contentWidth });
 
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(9.5);
         doc.setTextColor(70, 91, 81);
         const regimeLabel = state.regime === 'US' ? 'United States (FOB Valuation)' : 'EU / UK (CIF Valuation)';
-        doc.text(`Regime: ${regimeLabel}  |  Mode: ${state.mode.toUpperCase()}  |  Split Driver: ${state.driver.toUpperCase()}  |  Generated: ${new Date().toISOString().slice(0, 10)}`, 40, 60);
+        doc.text(`Regime: ${regimeLabel}  |  Mode: ${state.mode.toUpperCase()}  |  Split Driver: ${state.driver.toUpperCase()}  |  Generated: ${new Date().toISOString().slice(0, 10)}`, marginX, 60, { maxWidth: contentWidth });
 
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(10);
         doc.setTextColor(11, 25, 19);
         doc.text(
           `Total FOB: ${fmtUSD(r.totalFob)}   |   Total True Landed: ${fmtUSD(r.totalTrueLanded)}   |   Duties + MPF/HMF: ${fmtUSD(r.totalDuty + r.mpf + r.hmf)}   |   Worst Bleed: ${r.maxBleedSku ? r.maxBleedSku + ' (' + fmtUSD(r.maxBleed) + '/u)' : 'None'}`,
-          40, 80
+          marginX, 80, { maxWidth: contentWidth }
         );
 
         let startY = 96;
         if (state.regime === 'US' && state.foreignIor) {
           doc.setFillColor(254, 226, 226);
-          doc.rect(40, 90, 712, 26, 'F');
+          doc.rect(marginX, 90, contentWidth, 26, 'F');
           doc.setFont('helvetica', 'bold');
           doc.setFontSize(9);
           doc.setTextColor(185, 28, 28);
-          doc.text('REGULATORY ALERT: Non-US IOR under DDP terms flagged for Jan 5, 2027 CBP Foreign IOR Mandate (91 FR 69977).', 48, 106);
+          doc.text('REGULATORY ALERT: Non-US IOR under DDP terms flagged for Jan 5, 2027 CBP Foreign IOR Mandate (91 FR 69977).', marginX + 8, 106, { maxWidth: contentWidth - 16 });
           startY = 128;
         }
 
         doc.autoTable({
           startY,
+          margin: { left: marginX, right: marginX, top: 40, bottom: 44 },
           head: [['SKU', 'Units', 'FOB/u', 'Naive/u', 'True/u', 'Delta/u', 'Distortion', 'Naive GM%', 'True GM%']],
           body: r.rows.map(row => [
             row.sku,
@@ -2207,16 +2212,21 @@
             fmtPct(row.naiveGmPct),
             fmtPct(row.trueGmPct)
           ]),
-          styles: { fontSize: 8.5, cellPadding: 5 },
+          styles: { fontSize: 8.5, cellPadding: 5, overflow: 'linebreak' },
+          columnStyles: { 0: { cellWidth: 105 } },
           headStyles: { fillColor: [5, 150, 105], textColor: 255 },
           alternateRowStyles: { fillColor: [243, 247, 245] }
         });
 
-        const finalY = doc.lastAutoTable.finalY + 24;
+        let finalY = doc.lastAutoTable.finalY + 24;
+        if (finalY > pageHeight - 28) {
+          doc.addPage();
+          finalY = 44;
+        }
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(8.5);
         doc.setTextColor(100, 116, 139);
-        doc.text('Engineered by Harold Castro · Strategic Operations & AI Systems Architect · https://haroldjpcastro.github.io/', 40, finalY);
+        doc.text('Engineered by Harold Castro · Strategic Operations & AI Systems Architect · https://haroldjpcastro.github.io/', marginX, finalY, { maxWidth: contentWidth });
 
         doc.save('landedmargin-audit.pdf');
         showToast('Exported Executive PDF Audit');
