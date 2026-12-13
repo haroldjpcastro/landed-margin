@@ -78,6 +78,13 @@
       --card-shadow: 0 20px 44px -16px rgba(0, 0, 0, 0.72), 0 2px 8px -2px rgba(0, 0, 0, 0.45);
       --card-shadow-hover: 0 24px 52px -14px rgba(0, 0, 0, 0.82), 0 0 0 1px rgba(52, 211, 153, 0.18);
       --btn-shadow: 0 4px 16px -2px rgba(5, 150, 105, 0.42), inset 0 1px 0 0 rgba(255, 255, 255, 0.25);
+      --btn-secondary-bg: rgba(13, 22, 18, 0.85);
+      --btn-secondary-hover: rgba(19, 33, 27, 0.96);
+      --btn-secondary-text: #F4FBF7;
+      --btn-secondary-border: rgba(167, 243, 208, 0.14);
+      --seg-active-bg: rgba(16, 185, 129, 0.16);
+      --seg-active-text: #D1FAE5;
+      --seg-active-border: rgba(110, 231, 183, 0.28);
       --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
@@ -121,6 +128,13 @@
       --card-shadow: 0 14px 34px -14px rgba(6, 40, 30, 0.10), 0 2px 6px -1px rgba(6, 40, 30, 0.05);
       --card-shadow-hover: 0 20px 42px -12px rgba(6, 78, 59, 0.15), 0 0 0 1px rgba(5, 150, 105, 0.22);
       --btn-shadow: 0 4px 14px -2px rgba(4, 120, 87, 0.30), inset 0 1px 0 0 rgba(255, 255, 255, 0.28);
+      --btn-secondary-bg: #FFFFFF;
+      --btn-secondary-hover: #ECFDF5;
+      --btn-secondary-text: #0B1913;
+      --btn-secondary-border: rgba(6, 78, 59, 0.16);
+      --seg-active-bg: rgba(5, 150, 105, 0.14);
+      --seg-active-text: #064E3B;
+      --seg-active-border: rgba(5, 150, 105, 0.35);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -266,9 +280,9 @@
       padding: 0 13px;
       max-width: 100%;
       border-radius: 10px;
-      border: 1px solid var(--glass-border);
-      background: var(--bg-surface);
-      color: var(--text-main);
+      border: 1px solid var(--btn-secondary-border);
+      background: var(--btn-secondary-bg);
+      color: var(--btn-secondary-text);
       font-family: var(--font-sans);
       font-size: 12.5px;
       font-weight: 600;
@@ -280,7 +294,7 @@
     }
 
     .btn:hover {
-      background: var(--bg-surface-hover);
+      background: var(--btn-secondary-hover);
       border-color: var(--glass-border-light);
       transform: translateY(-1px);
     }
@@ -698,9 +712,9 @@
     }
 
     .seg-btn.is-active {
-      background: var(--emerald-soft);
-      color: var(--text-secondary);
-      border: 1px solid var(--glass-border-light);
+      background: var(--seg-active-bg);
+      color: var(--seg-active-text);
+      border: 1px solid var(--seg-active-border);
     }
 
     .statutory-box {
@@ -901,6 +915,27 @@
     .table-input-num {
       text-align: right;
       font-family: var(--font-mono);
+      -moz-appearance: textfield;
+    }
+
+    .table-input-num::-webkit-inner-spin-button,
+    .table-input-num::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    #manifestSection table {
+      min-width: 820px;
+    }
+
+    #varianceSection table {
+      min-width: 640px;
+      font-size: 12px;
+    }
+
+    #varianceSection th,
+    #varianceSection td {
+      padding: 8px 7px;
     }
 
     .btn-del {
@@ -938,7 +973,7 @@
 
     .chart-box {
       position: relative;
-      height: 270px;
+      height: 285px;
       width: 100%;
     }
 
@@ -1145,7 +1180,7 @@
         </p>
       </div>
       <a href="https://calendar.app.google/KG8VgEm2BWaaafAU6" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-        <span>Book 15-Min Entry Diagnostic</span>
+        <span>Book 30-Min Entry Diagnostic</span>
         <svg class="btn-icon-nudge" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
       </a>
     </aside>
@@ -1260,12 +1295,12 @@
               <thead>
                 <tr>
                   <th style="width:105px;">SKU ID</th>
-                  <th>Description</th>
+                  <th style="min-width:195px;">Description</th>
                   <th class="num" style="width:82px;">Units</th>
-                  <th class="num" style="width:92px;">Unit FOB ($)</th>
-                  <th class="num" style="width:88px;" id="thDriverCol">Unit CBM</th>
+                  <th class="num" style="width:94px;">Unit FOB ($)</th>
+                  <th class="num" style="width:96px;" id="thDriverCol">Unit CBM</th>
                   <th class="num" style="width:80px;">Duty (%)</th>
-                  <th class="num" style="width:94px;">Sell Price ($)</th>
+                  <th class="num" style="width:96px;">Sell Price ($)</th>
                   <th style="width:36px;"></th>
                 </tr>
               </thead>
@@ -1289,13 +1324,13 @@
               <thead>
                 <tr>
                   <th>SKU</th>
-                  <th class="num">Vol / Val Share</th>
-                  <th class="num">Unit FOB</th>
-                  <th class="num">Naive Landed</th>
-                  <th class="num">True Landed</th>
-                  <th class="num">Cost Delta</th>
-                  <th class="num">Naive GM%</th>
-                  <th class="num">True GM%</th>
+                  <th class="num">Vol / Val</th>
+                  <th class="num">FOB</th>
+                  <th class="num">Naive</th>
+                  <th class="num">True</th>
+                  <th class="num">Delta</th>
+                  <th class="num">Naive GM</th>
+                  <th class="num">True GM</th>
                   <th>Status</th>
                 </tr>
               </thead>
@@ -1481,7 +1516,7 @@
 
         // US Statutory Fees
         let mpf = 0;
-        let mpfStatus = 'N/A (EU/UK)';
+        let mpfStatus = state.regime === 'US' ? 'N/A ($0 FOB)' : 'N/A (EU/UK)';
         let hmf = 0;
         if (state.regime === 'US' && totalFob > 0) {
           const rawMpf = totalFob * 0.003464;
@@ -1799,6 +1834,7 @@
           options: {
             responsive: true,
             maintainAspectRatio: false,
+            layout: { padding: { bottom: 8, left: 4, right: 8 } },
             plugins: {
               legend: { display: false },
               tooltip: {
@@ -1808,7 +1844,16 @@
               }
             },
             scales: {
-              x: { grid: { display: false }, ticks: { color: tickColor, font: { family: 'JetBrains Mono', size: 10 } } },
+              x: {
+                grid: { display: false },
+                ticks: {
+                  autoSkip: false,
+                  maxRotation: 35,
+                  minRotation: 0,
+                  color: tickColor,
+                  font: { family: 'JetBrains Mono', size: 10 }
+                }
+              },
               y: {
                 grid: { color: gridColor },
                 ticks: { color: tickColor, font: { family: 'JetBrains Mono', size: 11 }, callback: (v) => '$' + v }
@@ -1868,6 +1913,10 @@
       document.getElementById('paramForeignIor').addEventListener('change', (e) => {
         state.foreignIor = e.target.checked;
         renderComplianceBanner();
+        if (state.foreignIor && state.regime === 'US') {
+          showToast('High Risk: 2027 CBP Foreign IOR alert active above');
+          document.getElementById('complianceBanner').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
       });
 
       // Manifest Inline Editing
