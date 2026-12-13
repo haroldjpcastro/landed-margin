@@ -647,9 +647,14 @@
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    @media (max-width: 767px) {
+    @media (pointer: coarse), (max-width: 1023px) {
       input, select, textarea, .table-input {
         font-size: 16px !important;
+      }
+      .btn-del {
+        width: 44px;
+        height: 44px;
+        min-height: 44px;
       }
     }
 
@@ -768,12 +773,49 @@
     }
 
     .checkbox-row input[type="checkbox"] {
-      width: 16px;
-      height: 16px;
-      min-height: 16px;
-      margin: 2px 0 0;
-      accent-color: var(--emerald-bright);
+      -webkit-appearance: none;
+      appearance: none;
+      position: relative;
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
+      margin: -11px 0 -11px -11px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
       flex-shrink: 0;
+    }
+
+    .checkbox-row input[type="checkbox"]::before {
+      content: "";
+      position: absolute;
+      top: 13px;
+      left: 13px;
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      border: 1.5px solid var(--glass-border-light);
+      background: var(--bg-input);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .checkbox-row input[type="checkbox"]:checked::before {
+      background: var(--emerald-primary);
+      border-color: var(--emerald-bright);
+    }
+
+    .checkbox-row input[type="checkbox"]:checked::after {
+      content: "";
+      position: absolute;
+      top: 16px;
+      left: 19px;
+      width: 5px;
+      height: 9px;
+      border: solid #ffffff;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
     }
 
     /* Right Stack */
@@ -1132,7 +1174,7 @@
             <div class="field">
               <label for="paramMode">Transport Mode</label>
               <select id="paramMode">
-                <option value="ocean">Ocean (FCL/LCL)</option>
+                <option value="ocean">Ocean Freight</option>
                 <option value="air">Air Cargo</option>
               </select>
             </div>
